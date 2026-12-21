@@ -1,4 +1,4 @@
-package org.example.day21lab5eventsystem.ApiResponse;
+package org.example.eventsystem.ApiResponse;
 
 import lombok.AllArgsConstructor;
 import lombok.Data;

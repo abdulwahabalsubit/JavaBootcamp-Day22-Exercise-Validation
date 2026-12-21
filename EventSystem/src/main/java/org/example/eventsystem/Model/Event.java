@@ -1,4 +1,4 @@
-package org.example.day21lab5eventsystem.Model;
+package org.example.eventsystem.Model;
 
 import com.fasterxml.jackson.annotation.JsonFormat;
 import lombok.AllArgsConstructor;

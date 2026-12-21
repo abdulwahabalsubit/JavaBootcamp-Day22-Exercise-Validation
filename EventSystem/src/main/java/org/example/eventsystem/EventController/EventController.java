@@ -1,7 +1,7 @@
-package org.example.day21lab5eventsystem.EventController;
+package org.example.eventsystem.EventController;
 
-import org.example.day21lab5eventsystem.ApiResponse.ApiResponse;
-import org.example.day21lab5eventsystem.Model.Event;
+import org.example.eventsystem.ApiResponse.ApiResponse;
+import org.example.eventsystem.Model.Event;
 import org.springframework.web.bind.annotation.*;
 
 import java.util.ArrayList;
