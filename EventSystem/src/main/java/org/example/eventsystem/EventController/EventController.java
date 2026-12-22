@@ -1,7 +1,10 @@
 package org.example.eventsystem.EventController;
 
+import jakarta.validation.Valid;
 import org.example.eventsystem.ApiResponse.ApiResponse;
 import org.example.eventsystem.Model.Event;
+import org.springframework.http.ResponseEntity;
+import org.springframework.validation.Errors;
 import org.springframework.web.bind.annotation.*;
 
 import java.util.ArrayList;
@@ -13,10 +16,13 @@ public class EventController {
 
 
     @PostMapping("/add")
-    public ApiResponse createEvent(@RequestBody Event event) {
+    public ResponseEntity<?> createEvent(@RequestBody @Valid Event event, Errors errors) {
+        if(errors.hasErrors()){
+return ResponseEntity.status(400).body("hava error");
+        }
         Event newEvent = new Event(event.getId(), event.getDescription(), event.getCapacity(), event.getStartDate(), event.getEndDate());
         events.add(newEvent);
-        return new ApiResponse("event with id: " + event.getId() + " created successfully");
+        return ResponseEntity.status(200).body(new ApiResponse("event with id: " + event.getId() + " created successfully"));
     }
 
     @GetMapping("/events")
