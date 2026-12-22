@@ -31,8 +31,10 @@ public class EventController {
     }
 
     @PutMapping("/update/{id}")
-    public ResponseEntity<?> updateStudent(@RequestBody Event event, @PathVariable String id) {
-
+    public ResponseEntity<?> updateStudent(@RequestBody @Valid Event event, @PathVariable String id, Errors errors) {
+        if (errors.hasErrors()) {
+            return ResponseEntity.status(400).body("hava error");
+        }
         for (Event updateEvent : events) {
             if (updateEvent.getId().toLowerCase().equalsIgnoreCase(id.toLowerCase())) {
                 updateEvent.setDescription(event.getDescription());
@@ -46,35 +48,38 @@ public class EventController {
     }
 
     @DeleteMapping("/delete/{id}")
-    public ApiResponse deleteEvent(@PathVariable String id) {
+    public ResponseEntity<?> deleteEvent(@PathVariable String id) {
         for (Event deleteEvent : events) {
             if (deleteEvent.getId().toLowerCase().equalsIgnoreCase(id.toLowerCase())) {
                 events.remove(deleteEvent);
-                return new ApiResponse("event id: " + id + " deleted successfully");
+                return ResponseEntity.status(200).body(new ApiResponse("event id: " + id + " deleted successfully"));
             }
         }
-        return new ApiResponse("event with: " + id + " not exist");
+        return ResponseEntity.status(400).body(new ApiResponse("event with: " + id + " not exist"));
     }
 
     @PutMapping("/changeeventcapacity/{id}")
-    public ApiResponse changeEventCapacity(@RequestBody Event event, @PathVariable String id) {
+    public ResponseEntity<?> changeEventCapacity(@RequestBody @Valid Event event, @PathVariable String id, Errors errors) {
+        if (errors.hasErrors()) {
+            return ResponseEntity.status(400).body("hava error");
+        }
         for (Event changeEventCapacity : events) {
             if (changeEventCapacity.getId().toLowerCase().equalsIgnoreCase(id.toLowerCase())) {
                 changeEventCapacity.setCapacity(event.getCapacity());
-                return new ApiResponse("event status with id: " + id + " changed successfully");
+                return ResponseEntity.status(200).body(new ApiResponse("event status with id: " + id + " changed successfully"));
             }
         }
-        return new ApiResponse("event with id: " + id + " not exist");
+        return ResponseEntity.status(400).body(new ApiResponse("event with id: " + id + " not exist"));
     }
 
     @GetMapping("/findevent/{id}")
-    public ApiResponse findEventById(@PathVariable String id) {
+    public ResponseEntity<?> findEventById(@PathVariable String id) {
         ArrayList<Event> findEvent = new ArrayList<>();
         for (Event event : events) {
             if (event.getId().toLowerCase().equalsIgnoreCase(id.toLowerCase())) {
-                return new ApiResponse("event id: " + id + " " + event);
+                return ResponseEntity.status(200).body(new ApiResponse("event id: " + id + " " + event));
             }
         }
-        return new ApiResponse("event with: " + id + " not exist");
+        return ResponseEntity.status(400).body(new ApiResponse("event with: " + id + " not exist"));
     }
 }
