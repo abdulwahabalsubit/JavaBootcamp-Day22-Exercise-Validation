@@ -17,8 +17,8 @@ public class EventController {
 
     @PostMapping("/add")
     public ResponseEntity<?> createEvent(@RequestBody @Valid Event event, Errors errors) {
-        if(errors.hasErrors()){
-return ResponseEntity.status(400).body("hava error");
+        if (errors.hasErrors()) {
+            return ResponseEntity.status(400).body("hava error");
         }
         Event newEvent = new Event(event.getId(), event.getDescription(), event.getCapacity(), event.getStartDate(), event.getEndDate());
         events.add(newEvent);
@@ -26,12 +26,12 @@ return ResponseEntity.status(400).body("hava error");
     }
 
     @GetMapping("/events")
-    public ArrayList<Event> getAllStudent() {
-        return events;
+    public ResponseEntity<?> getAllStudent() {
+        return ResponseEntity.status(200).body(events);
     }
 
     @PutMapping("/update/{id}")
-    public ApiResponse updateStudent(@RequestBody Event event, @PathVariable String id) {
+    public ResponseEntity<?> updateStudent(@RequestBody Event event, @PathVariable String id) {
 
         for (Event updateEvent : events) {
             if (updateEvent.getId().toLowerCase().equalsIgnoreCase(id.toLowerCase())) {
@@ -39,10 +39,10 @@ return ResponseEntity.status(400).body("hava error");
                 updateEvent.setCapacity(event.getCapacity());
 //                updateEvent.setStartDate(event.getStartDate());
 //                updateEvent.setEnd(event.getEndDate());
-                return new ApiResponse("event id: " + id + " updated successfully");
+                return ResponseEntity.status(200).body(new ApiResponse("event id: " + id + " updated successfully"));
             }
         }
-        return new ApiResponse("event with: " + id + " not exist");
+        return ResponseEntity.status(400).body(new ApiResponse("event with: " + id + " not exist"));
     }
 
     @DeleteMapping("/delete/{id}")
