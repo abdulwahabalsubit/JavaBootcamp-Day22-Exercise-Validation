@@ -61,11 +61,8 @@ public class ProjectController {
     }
 
     @PutMapping("/change-status/{id}")
-    public ResponseEntity<?> changeProjectStatus(@PathVariable String id, Errors errors) {
-        if (errors.hasErrors()) {
-            String message = errors.getFieldError().getDefaultMessage();
-            return ResponseEntity.status(400).body(new ApiResponse(message));
-        }
+    public ResponseEntity<?> changeProjectStatus(@PathVariable String id) {
+
         for (Project changeCompanyStatus : projects) {
             if (changeCompanyStatus.getId().toLowerCase().equalsIgnoreCase(id.toLowerCase())) {
                 if (changeCompanyStatus.getStatus().equals("Not Started")) changeCompanyStatus.setStatus("Progress");
